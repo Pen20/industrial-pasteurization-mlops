@@ -1,0 +1,52 @@
+{
+    "features": [
+        "T",
+        "pH",
+        "Kappa",
+        "Mu",
+        "Tau",
+        "Q_in",
+        "Q_out",
+        "P",
+        "dTdt"
+    ],
+    "target": "state",
+    "metadata": [
+        "timestamp",
+        "batch_id"
+    ],
+    "classes": [
+        "Cool",
+        "Discharge",
+        "Fill",
+        "HeatUp",
+        "Hold",
+        "Idle"
+    ],
+    "temperature_derivative": {
+        "method": "backward_finite_difference",
+        "group_by": "batch_id",
+        "initial_value": 0.0
+    },
+    "batch_split": {
+        "train": [
+            1,
+            349
+        ],
+        "validation": [
+            350,
+            424
+        ],
+        "test": [
+            425,
+            499
+        ],
+        "excluded": [
+            500
+        ],
+        "production": [
+            501,
+            1000
+        ]
+    }
+}
