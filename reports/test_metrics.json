@@ -1,0 +1,7 @@
+{
+    "test_accuracy": 0.9725767440284314,
+    "test_balanced_accuracy": 0.9771351903638359,
+    "test_macro_f1": 0.9772631572894991,
+    "test_weighted_f1": 0.9725347855109165,
+    "test_prediction_time_seconds": 1.1344767339996906
+}

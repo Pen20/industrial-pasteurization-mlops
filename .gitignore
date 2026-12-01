@@ -79,3 +79,13 @@ crash.log
 .DS_Store
 Thumbs.db
 *:Zone.Identifier
+
+# Local AI agent skills
+.agents/
+.claude/
+
+# Python test cache
+.pytest_cache/
+
+# Local deployment database
+deployment/mlflow/*.db*

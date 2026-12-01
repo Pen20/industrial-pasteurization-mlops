@@ -1,0 +1,110 @@
+name: industrial-pasteurization-mlops
+
+services:
+
+  mlflow:
+    image: pasteurization-mlops:1.0.0
+
+    command:
+      - mlflow
+      - server
+      - --backend-store-uri
+      - sqlite:////app/deployment/mlflow/mlflow.db
+      - --default-artifact-root
+      - file:///app/mlartifacts
+      - --no-serve-artifacts
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --workers
+      - "1"
+      - --allowed-hosts
+      - "localhost:*,127.0.0.1:*,mlflow:*"
+
+    ports:
+      - "127.0.0.1:5000:5000"
+
+    volumes:
+      - ./deployment/mlflow:/app/deployment/mlflow
+      - ./mlartifacts:/app/mlartifacts
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health')"
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+
+  api:
+    image: pasteurization-mlops:1.0.0
+
+    command:
+      - uvicorn
+      - serving.app:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    volumes:
+      - ./mlartifacts:/app/mlartifacts:ro
+
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+
+  dashboard:
+    image: pasteurization-mlops:1.0.0
+
+    command:
+      - streamlit
+      - run
+      - dashboard/app.py
+      - --server.address
+      - 0.0.0.0
+      - --server.port
+      - "8501"
+      - --server.headless
+      - "true"
+      - --browser.gatherUsageStats
+      - "false"
+
+    environment:
+      PREDICTION_API_URL: http://api:8000
+
+    ports:
+      - "127.0.0.1:8501:8501"
+
+    volumes:
+      - ./data/processed:/app/data/processed:ro
+
+    depends_on:
+      api:
+        condition: service_healthy
