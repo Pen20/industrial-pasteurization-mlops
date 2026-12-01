@@ -79,7 +79,6 @@ jobs:
 
       - name: Validate Docker Compose configuration
         run: docker compose config --quiet
-
   publish:
     name: Publish Docker Image
     runs-on: ubuntu-latest
