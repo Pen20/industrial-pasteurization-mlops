@@ -1,4 +1,4 @@
-name: Continuous Integration
+name: Continuous Integration and Delivery
 
 on:
   push:
@@ -79,3 +79,49 @@ jobs:
 
       - name: Validate Docker Compose configuration
         run: docker compose config --quiet
+
+  publish:
+    name: Publish Docker Image
+    runs-on: ubuntu-latest
+    needs: docker
+
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Define image name
+        run: |
+          echo "IMAGE_NAME=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+
+      - name: Authenticate to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GHCR_TOKEN" | docker login ghcr.io \
+            -u "${{ github.actor }}" \
+            --password-stdin
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            -t "$IMAGE_NAME:latest" \
+            -t "$IMAGE_NAME:$GITHUB_SHA" .
+
+      - name: Validate image before publication
+        run: |
+          docker run --rm "$IMAGE_NAME:$GITHUB_SHA" \
+            python -m pip check
+
+          docker run --rm "$IMAGE_NAME:$GITHUB_SHA" \
+            python -m pytest tests/test_schemas.py -v
+
+      - name: Publish Docker image
+        run: |
+          docker push "$IMAGE_NAME:$GITHUB_SHA"
+          docker push "$IMAGE_NAME:latest"
