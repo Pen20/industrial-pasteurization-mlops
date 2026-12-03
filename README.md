@@ -127,6 +127,59 @@ Motognon Wastalas d'Assise Dogbalou
 - Portfolio: https://portfolio-motognon.mathcyx.com/
 - Website: https://mathcyx.com/
 
-## Project Status
+## Cloud Deployment — AWS EC2
 
-Work in progress.
+The application has been successfully deployed on an AWS EC2
+t3.small instance using Docker Compose.
+
+The cloud environment includes:
+
+- MLflow Tracking Server and Model Registry.
+- FastAPI prediction service.
+- Streamlit production monitoring dashboard.
+- Simulated production sensor data.
+- Restricted access through SSH tunneling.
+
+### Cloud Validation Results
+
+| Metric | Result |
+|---|---:|
+| Deployed model | Random Forest |
+| Registered model version | 1 |
+| Model alias | champion |
+| Observations processed | 100 |
+| Correct predictions | 100 |
+| Functional test accuracy | 100% |
+| Mean HTTP latency | 56.94 ms |
+
+The cloud functional test was performed on the first 100
+observations of production batch 501, all belonging to the Idle
+state. These results validate the inference pipeline rather than
+the overall predictive performance of the model.
+
+### Project Status
+
+- [x] Data acquisition and validation
+- [x] Exploratory data analysis
+- [x] Data preparation
+- [x] Model training and evaluation
+- [x] Experiment tracking and model registration
+- [x] Prediction serving
+- [x] Production data simulation
+- [x] Interactive monitoring dashboard
+- [x] Automated testing
+- [x] Docker containerization
+- [x] Continuous integration
+- [x] Continuous delivery to GitHub Container Registry
+- [x] AWS EC2 deployment
+- [x] Cloud functional validation
+- [ ] Public HTTPS endpoint
+- [ ] Automated cloud deployment
+- [ ] Infrastructure as Code with Terraform
+- [ ] Kubernetes orchestration
+- [ ] Automated data and model drift detection
+- [ ] Load and scalability testing
+
+The current cloud deployment is accessible through a private SSH
+tunnel. Public access and automated cloud deployment are planned
+for a future release.
