@@ -177,8 +177,5 @@ Continuous deployment goes further by automatically releasing validated changes 
 
 In our industrial pasteurization project, GitHub Actions automates software validation and image publication. The AWS deployment was performed manually using a locally built and transferred image, rather than automatically pulling the published GHCR image. Consequently, the project demonstrates CI, automated image delivery and manual cloud deployment, not continuous deployment. Model artifacts and data are managed separately from the software image.
 
-**Key takeaway:** Docker packages and runs software; Docker Compose coordinates services; CI validates changes; continuous delivery prepares releases; continuous deployment automates their rollout.
+**Notes:** Docker packages and runs software; Docker Compose coordinates services; CI validates changes; continuous delivery prepares releases; continuous deployment automates their rollout.
 
----
-
-Teaching note: the diagrams are static illustrations, and the example outputs are expected results, not a record of a new execution. The original section numbering is retained to match the lecture explanation.
