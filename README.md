@@ -183,3 +183,13 @@ the overall predictive performance of the model.
 The current cloud deployment is accessible through a private SSH
 tunnel. Public access and automated cloud deployment are planned
 for a future release.
+
+## Lecture Materials
+
+Teaching resources prepared for **440MI – Data-Driven Systems Engineering**, University of Trieste, December 4, 2026.
+
+| Resource | Description |
+|---|---|
+| [Lecture Slides](lecture/slides/440MI_live_lecture.pdf) | Model deployment, prediction serving and MLOps good practices |
+| [Docker and CI/CD Notes](lecture/notes/docker-ci-cd-notes/docker_ci_cd.md) | Detailed explanations, architecture diagrams, code examples and CI/CD workflows |
+
