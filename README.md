@@ -193,3 +193,67 @@ Teaching resources prepared for **440MI – Data-Driven Systems Engineering**, U
 | [Lecture Slides](lecture/slides/440MI_live_lecture.pdf) | Model deployment, prediction serving and MLOps good practices |
 | [Docker and CI/CD Notes](lecture/notes/docker-ci-cd-notes/docker_ci_cd.md) | Detailed explanations, architecture diagrams, code examples and CI/CD workflows |
 
+
+## Implementation and Deployment Evidence
+
+The following screenshots document the implementation,
+validation, and cloud deployment of the MLOps system.
+
+### Model Training and Evaluation
+
+Comparison of Random Forest, Logistic Regression, and
+SGDClassifier in terms of predictive performance and
+computational efficiency.
+
+![Model comparison](docs/images/model-comparison.png)
+
+![Validation results](docs/images/model-validation-results.png)
+
+### MLflow Experiment Tracking
+
+Training experiments, model evaluation, and experiment history.
+
+![MLflow experiments](docs/images/mlflow-experiments.png)
+
+### MLflow Model Registry
+
+The selected Random Forest model is registered as version 1
+with the champion alias.
+
+![MLflow Model Registry](docs/images/mlflow-model-registry.png)
+
+### Prediction Serving with FastAPI
+
+Interactive API documentation supporting individual predictions,
+batch predictions, health checks, and model metadata.
+
+![FastAPI documentation](docs/images/fastapi-serving.png)
+
+### Continuous Integration and Delivery
+
+GitHub Actions automates Python unit testing, Docker image
+construction, validation, and publication to GitHub Container
+Registry.
+
+![CI/CD pipeline](docs/images/github-actions-pipeline.png)
+
+The workflow history demonstrates both successful and failed
+executions during the development process.
+
+![GitHub Actions history](docs/images/github-actions-history.png)
+
+### Cloud Deployment on AWS EC2
+
+The application was deployed on an AWS EC2 instance using
+Docker and Docker Compose.
+
+![AWS EC2 deployment](docs/images/aws-deployment.png)
+
+The current implementation supports continuous integration
+and continuous delivery. Cloud deployment is performed
+manually through SSH.
+
+The application uses synthetic industrial sensor data and
+is intended for educational and engineering demonstration
+purposes rather than validated industrial production use.
+
